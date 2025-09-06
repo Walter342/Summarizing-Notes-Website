@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walter Notes Summarizer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Canvas for particles -->
+  <canvas id="backgroundCanvas"></canvas>
+
+  <div class="container">
+    <h1>📘 Walter Notes Summarizer</h1>
+    <p>Upload, paste, summarize, listen, and download your notes!</p>
+
+    <!-- Upload -->
+    <input type="file" id="fileInput" accept=".pdf,.docx">
+    <button class="btn upload-btn" onclick="processFile()"><i class="fa fa-upload"></i> Summarize Upload</button>
+
+    <hr>
+
+    <!-- Paste -->
+    <textarea id="pasteInput" placeholder="Paste your notes here..."></textarea>
+    <button class="btn paste-btn" onclick="processPastedNotes()"><i class="fa fa-clipboard"></i> Add Notes</button>
+
+    <div class="buttons">
+      <button class="btn read-btn" onclick="readSummary()"><i class="fa fa-play"></i> Read Notes</button>
+      <button class="btn stop-btn" onclick="stopReading()"><i class="fa fa-stop"></i> Stop</button>
+      <button class="btn download-btn" onclick="downloadSummary()"><i class="fa fa-download"></i> Download Summary</button>
+    </div>
+
+    <h2>Summary:</h2>
+    <div id="summaryBox"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

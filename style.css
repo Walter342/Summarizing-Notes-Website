@@ -1,0 +1,104 @@
+/* Body & gradient background */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(270deg, #74ebd5, #9face6, #ff9a9e, #fad0c4);
+  background-size: 800% 800%;
+  animation: gradientShift 20s ease infinite;
+  color: #333;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Canvas for particles */
+#backgroundCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+  margin: 50px auto;
+}
+
+/* Textarea */
+textarea {
+  width: 100%;
+  height: 200px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  margin-top: 15px;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+  transition: 0.3s;
+}
+textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px #007bff;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 20px;
+  margin: 5px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Button colors */
+.upload-btn { background: #007bff; color: #fff; }
+.paste-btn { background: #28a745; color: #fff; }
+.read-btn { background: #17a2b8; color: #fff; }
+.stop-btn { background: #dc3545; color: #fff; }
+.download-btn { background: #ffc107; color: #fff; }
+
+/* Summary box */
+#summaryBox {
+  margin-top: 20px;
+  padding: 0;
+  background: #f8f9fa;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.8s ease, padding 0.5s ease;
+}
+#summaryBox.expanded {
+  padding: 15px;
+  max-height: 1000px;
+}
